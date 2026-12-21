@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { estates } from "@/lib/estates";
+import { form } from "@/lib/media";
 import { nav, site, whatsappLink } from "@/lib/site";
 
 export function Footer() {
@@ -29,7 +30,7 @@ export function Footer() {
             </address>
           </div>
           <FooterList title="Estates" items={estates.map((e) => ({ href: `/estates/${e.slug}`, label: e.name }))} />
-          <FooterList title="Company" items={nav} />
+          <FooterList title="Company" items={[...nav, { href: form.href, label: "Celtiallo form (PDF)" }]} />
           <div>
             <h3 className="text-2xl">Follow</h3>
             <ul className="mt-4 grid gap-2">
@@ -48,7 +49,7 @@ function FooterList({ title, items }: { title: string; items: { href: string; la
     <div>
       <h3 className="text-2xl">{title}</h3>
       <ul className="mt-4 grid gap-2">
-        {items.map((i) => <li key={i.href}><Link href={i.href} className="text-plaster/80 hover:text-orange">{i.label}</Link></li>)}
+        {items.map((i) => <li key={i.href}>{i.href.endsWith(".pdf") ? <a href={i.href} download className="text-plaster/80 hover:text-orange">{i.label}</a> : <Link href={i.href} className="text-plaster/80 hover:text-orange">{i.label}</Link>}</li>)}
       </ul>
     </div>
   );

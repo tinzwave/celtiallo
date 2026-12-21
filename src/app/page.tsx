@@ -4,8 +4,11 @@ import type { CSSProperties } from "react";
 import { ArticleCard } from "@/components/article-card";
 import { Dusk } from "@/components/dusk";
 import { EstateShowcase } from "@/components/estate-showcase";
+import { FlyerWall } from "@/components/flyer-wall";
+import { FormDownload } from "@/components/form-download";
 import { Hero } from "@/components/hero";
 import { LoopVideo } from "@/components/loop-video";
+import { VideoGallery } from "@/components/video-gallery";
 import { articles } from "@/lib/articles";
 
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
@@ -51,6 +54,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="price-flyers" className="section on-light bg-stone" aria-labelledby="flyers-title">
+        <div className="wrap">
+          <h2 id="flyers-title" className="h-lg reveal">Our <em className="text-ember">price flyers</em></h2>
+          <FlyerWall />
+        </div>
+      </section>
+
       <section className="on-light" aria-labelledby="signature-title">
         <div className="bg-ink"><div className="opens relative aspect-[4/5] sm:aspect-[16/9]">
           <Image src="/images/signature/facade-dusk.jpg" alt="Presidential View in Maitama at dusk, its white facade set with planted orange recesses" fill sizes="(max-width: 640px) 220vw, 100vw" className="object-cover object-[42%_50%]" />
@@ -93,6 +103,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="videos" className="section border-t border-plaster/15 bg-ink text-plaster" aria-labelledby="videos-title">
+        <div className="wrap">
+          <h2 id="videos-title" className="h-lg reveal">Watch <em>Celtiallo</em></h2>
+          <VideoGallery />
+        </div>
+      </section>
+
       <section className="section on-light" aria-labelledby="record-title">
         <div className="wrap grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-24">
           <div>
@@ -121,6 +138,7 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+          <FormDownload className="mt-16" />
         </div>
       </section>
 

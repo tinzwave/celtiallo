@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Flyer } from "@/components/flyer";
 import { HomeImage } from "@/components/home-image";
 import { PageHero } from "@/components/page-hero";
 import { PriceNote } from "@/components/price-note";
 import { estates, fromPrice, homeLabel, naira } from "@/lib/estates";
+import { flyers } from "@/lib/media";
 import { whatsappLink } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -55,6 +57,14 @@ export default async function EstatePage({ params }: Props) {
         ))}
       </ul>
       <PriceNote className="mt-16" />
+
+      <section className="mt-24" aria-labelledby="flyer-title">
+        <h2 id="flyer-title" className="h-md">{e.name} price flyers</h2>
+        <div className="mt-8 grid items-start gap-7 lg:grid-cols-[2.6fr_1fr]">
+          {flyers.filter((x) => x.estates.includes(slug)).reverse().map((x) => <Flyer key={x.image} flyer={x} sizes={x.width > x.height ? "(max-width: 1024px) 100vw, 70vw" : "(max-width: 1024px) 100vw, 30vw"} />)}
+        </div>
+        <p className="mt-6 text-soft">Where the August flyer and the October 2026 list differ, the October list applies.</p>
+      </section>
 
       <section className="mt-20 flex flex-wrap items-center justify-between gap-8 rounded-soft bg-stone p-8 lg:p-14">
         <div>

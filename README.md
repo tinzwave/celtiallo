@@ -27,3 +27,4 @@ The enquiry form opens WhatsApp or the visitor's email app with the message writ
 - Articles live in `src/lib/articles.ts`.
 - Do not lay blend-mode effects such as `.grain` over a playing video; it causes dropped frames.
 - Pictures: add originals to `public/images`. `npm run dev` and `npm run build` create the sized copies in `public/_img` (or run `npm run images`).
+- Price flyers, YouTube videos and the downloadable form are listed in `src/lib/media.ts`.

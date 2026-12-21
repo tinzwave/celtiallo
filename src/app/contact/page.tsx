@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { FormDownload } from "@/components/form-download";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/site";
 
@@ -22,6 +23,11 @@ export default function ContactPage() {
           <div><dt className="text-base text-soft">Email</dt><dd className="mt-1"><a className="link" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
           <div><dt className="text-base text-soft">Office</dt><dd className="mt-1">{site.address}<br /><a className="link mt-2 inline-block text-base" href="#map">See it on the map</a></dd></div>
         </dl>
+        <div className="mt-12 border-t border-line pt-8">
+          <h2 className="text-3xl">Prefer paper?</h2>
+          <p className="mt-3 mb-6 text-soft">Print our form, fill it in block letters and bring it to the office.</p>
+          <FormDownload />
+        </div>
       </div>
       <div id="enquiry"><Suspense fallback={<div className="min-h-[36rem] bg-stone" />}><EnquiryForm /></Suspense></div>
     </div>

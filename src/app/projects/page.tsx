@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { FlyerWall } from "@/components/flyer-wall";
 import { PageHero } from "@/components/page-hero";
 import { PriceNote } from "@/components/price-note";
 import { estates, fromPrice, naira } from "@/lib/estates";
@@ -54,6 +55,13 @@ export default function ProjectsPage() {
           })}
         </ul>
         <PriceNote className="mt-16" />
+      </section>
+
+      <section id="price-flyers" className="section on-light bg-stone" aria-labelledby="flyers-title">
+        <div className="wrap">
+          <h2 id="flyers-title" className="h-lg reveal">Our <em className="text-ember">price flyers</em></h2>
+          <FlyerWall />
+        </div>
       </section>
 
       <section id="presidential-view" className="on-light bg-ink text-plaster" aria-labelledby="pv-title">
