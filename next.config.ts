@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import widths from "./src/lib/image-widths.json";
 
 // Every public URL from the previous WordPress site keeps working.
 const moved: Record<string, string> = {
@@ -37,6 +38,8 @@ const moved: Record<string, string> = {
 };
 
 const nextConfig: NextConfig = {
+  // Pictures are pre-sized by scripts/images.mjs, so no paid image service is needed.
+  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts", deviceSizes: widths.slice(1), imageSizes: widths.slice(0, 1) },
   turbopack: {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
