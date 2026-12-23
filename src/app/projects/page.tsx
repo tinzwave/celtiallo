@@ -69,12 +69,16 @@ export default function ProjectsPage() {
           <Image src="/images/signature/facade-dusk.jpg" alt="Presidential View in Maitama at dusk, its white facade set with planted orange recesses" fill sizes="(max-width: 640px) 220vw, 100vw" className="object-cover object-[42%_50%]" />
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(16_18_24),rgb(16_18_24/0)_45%)]" />
         </div>
-        <div className="wrap grid gap-8 pt-4 pb-[clamp(5rem,9vw,9rem)] lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-20">
+        <div className="wrap grid gap-8 pt-4 pb-12 lg:grid-cols-[1.4fr_1fr] lg:pb-16 lg:items-end lg:gap-20">
           <h2 id="pv-title" className="h-lg reveal">Presidential View, <em>Maitama</em></h2>
           <div className="reveal">
             <p className="lead text-plaster/80">Our signature design. Planted recesses cover the street face, and a pool terrace and gym open off the ground floor. Ask us about availability.</p>
             <a href={whatsappLink("Hello Celtiallo, I'd like to know more about Presidential View, Maitama.")} target="_blank" rel="noopener" className="btn btn-primary mt-7">Ask about Presidential View</a>
           </div>
+        </div>
+        <div className="wrap grid gap-4 pb-[clamp(5rem,9vw,9rem)] sm:grid-cols-2 lg:gap-7">
+          <div className="curtain overflow-hidden rounded-soft"><Image src="/images/signature/sign.jpg" alt="The Celtiallo Presidential View Estate Maitama sign below the planted facade" width={1280} height={720} sizes="(max-width: 640px) 100vw, 50vw" className="w-full" /></div>
+          <div className="curtain overflow-hidden rounded-soft"><Image src="/images/signature/driveway.jpg" alt="Cars parked along the front of the Presidential View terraces" width={1280} height={720} sizes="(max-width: 640px) 100vw, 50vw" className="w-full" /></div>
         </div>
       </section>
 

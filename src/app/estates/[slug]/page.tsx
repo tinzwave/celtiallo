@@ -59,11 +59,11 @@ export default async function EstatePage({ params }: Props) {
       <PriceNote className="mt-16" />
 
       <section className="mt-24" aria-labelledby="flyer-title">
-        <h2 id="flyer-title" className="h-md">{e.name} price flyers</h2>
-        <div className="mt-8 grid items-start gap-7 lg:grid-cols-[2.6fr_1fr]">
-          {flyers.filter((x) => x.estates.includes(slug)).reverse().map((x) => <Flyer key={x.image} flyer={x} sizes={x.width > x.height ? "(max-width: 1024px) 100vw, 70vw" : "(max-width: 1024px) 100vw, 30vw"} />)}
+        <h2 id="flyer-title" className="h-md">{e.name} price flyer</h2>
+        <div className="mt-8 max-w-[28rem]">
+          {flyers.filter((x) => x.estates.includes(slug)).map((x) => <Flyer key={x.image} flyer={x} sizes="(max-width: 640px) 100vw, 28rem" />)}
         </div>
-        <p className="mt-6 text-soft">Where the August flyer and the October 2026 list differ, the October list applies.</p>
+        <p className="mt-6 text-soft">Select the flyer to enlarge it.</p>
       </section>
 
       <section className="mt-20 flex flex-wrap items-center justify-between gap-8 rounded-soft bg-stone p-8 lg:p-14">

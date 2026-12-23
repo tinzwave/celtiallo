@@ -4,13 +4,8 @@ export type Flyer = { image: string; title: string; date: string; width: number;
 const f = (name: string, title: string, date: string, width: number, height: number, estates: string[]): Flyer => ({ image: `/images/flyers/${name}.jpg`, title, date, width, height, estates });
 
 export const flyers: Flyer[] = [
-  f("october-kuje-1-kabusa", "Kuje Phase 1 and Kabusa", "October 2026", 621, 877, ["kuje-phase-1", "kabusa"]),
-  f("october-yelwa-kuje-2-apo", "Yelwa Karu, Kuje Phase 2 and Apo Gude", "October 2026", 621, 877, ["yelwa-karu", "kuje-phase-2", "apo-gude"]),
-  f("kuje-phase-1", "Kuje Phase 1", "August 2026", 1600, 726, ["kuje-phase-1"]),
-  f("kabusa", "Kabusa", "August 2026", 1600, 746, ["kabusa"]),
-  f("apo-gude", "Apo Gude", "August 2026", 1600, 649, ["apo-gude"]),
-  f("yelwa-karu", "Yelwa Karu", "August 2026", 1600, 695, ["yelwa-karu"]),
-  f("kuje-phase-2", "Kuje Phase 2", "August 2026", 1600, 695, ["kuje-phase-2"]),
+  f("october-kuje-1-kabusa", "Kuje Phase 1 and Kabusa", "October 2026", 1810, 2560, ["kuje-phase-1", "kabusa"]),
+  f("october-yelwa-kuje-2-apo", "Yelwa Karu, Kuje Phase 2 and Apo Gude", "October 2026", 1810, 2560, ["yelwa-karu", "kuje-phase-2", "apo-gude"]),
 ];
 
 export const videos = [
