@@ -2,20 +2,23 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { allHomes, homeLabel } from "@/lib/estates";
+import { estates, interests } from "@/lib/estates";
 import { site, whatsappLink } from "@/lib/site";
 
 export function EnquiryForm() {
-  const wanted = useSearchParams().get("home") ?? "";
+  const params = useSearchParams();
+  const area = params.get("area") ?? "";
+  const interest = params.get("interest") ?? "";
   const [status, setStatus] = useState("");
 
   const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const home = allHomes.find((h) => h.id === data.get("home"));
+    const place = estates.find((x) => x.slug === data.get("area"))?.name;
+    const what = String(data.get("interest") || "").toLowerCase();
     const text = [
       `Hello Celtiallo, my name is ${data.get("name")}.`,
-      home ? `I'm interested in ${home.estate.name}: ${homeLabel(home)}, ${home.sqm} sqm.` : "",
+      place || what ? `I'm interested in ${[what, place && `in ${place}`].filter(Boolean).join(" ")}.` : "",
       data.get("visit") ? "I'd like to arrange a site visit." : "",
       String(data.get("message") || ""),
       `My phone number: ${data.get("phone")}`,
@@ -41,11 +44,18 @@ export function EnquiryForm() {
         <label className="label" htmlFor="phone">Phone number</label>
         <input id="phone" name="phone" type="tel" required autoComplete="tel" className="field" />
       </div>
-      <div className="sm:col-span-2">
-        <label className="label" htmlFor="home">Which home?</label>
-        <select id="home" name="home" className="field" defaultValue={wanted} key={wanted}>
+      <div>
+        <label className="label" htmlFor="area">Which location?</label>
+        <select id="area" name="area" className="field" defaultValue={area} key={area}>
           <option value="">I&rsquo;m not sure yet</option>
-          {allHomes.map((h) => <option key={h.id} value={h.id}>{h.estate.name}: {homeLabel(h)}, {h.sqm} sqm</option>)}
+          {estates.map((x) => <option key={x.slug} value={x.slug}>{x.name}{x.offer ? ` (${x.offer.toLowerCase()})` : ""}</option>)}
+        </select>
+      </div>
+      <div>
+        <label className="label" htmlFor="interest">Looking for</label>
+        <select id="interest" name="interest" className="field" defaultValue={interest} key={interest}>
+          <option value="">Not sure yet</option>
+          {interests.map((x) => <option key={x} value={x}>{x}</option>)}
         </select>
       </div>
       <div className="sm:col-span-2">

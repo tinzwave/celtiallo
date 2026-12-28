@@ -3,13 +3,13 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArticleCard } from "@/components/article-card";
 import { Dusk } from "@/components/dusk";
-import { EstateShowcase } from "@/components/estate-showcase";
-import { FlyerWall } from "@/components/flyer-wall";
+import { EstateCards } from "@/components/estate-cards";
 import { FormDownload } from "@/components/form-download";
 import { Hero } from "@/components/hero";
 import { LoopVideo } from "@/components/loop-video";
 import { VideoGallery } from "@/components/video-gallery";
 import { articles } from "@/lib/articles";
+import { estates } from "@/lib/estates";
 
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
@@ -23,7 +23,7 @@ const smart = [
 ];
 
 const checks = [
-  ["Choose on paper", "Compare every size and listed price here before you speak to anyone."],
+  ["Choose a location", "See where we build here, then ask us for current prices and what each one includes."],
   ["Stand on the plot", "Visit with our team. Living abroad? Send someone you trust to walk it for you."],
   ["Verify the title", "Ask for the title documents and have your own lawyer search them at the land registry."],
   ["Agree your deposit", "Start with a deposit. We settle the amount and schedule with you in writing."],
@@ -41,7 +41,7 @@ export default function HomePage() {
           </h2>
           <div className="mt-12 grid gap-8 lg:mt-20 lg:grid-cols-2">
             <p className="lead reveal text-soft lg:col-start-2" style={d(0.15)}>
-              Celtiallo began in 2010 as a construction and waterworks firm. Today the same company plans, builds and sells smart homes across five estates in and around Abuja. <Link href="/about" className="link ml-1 text-ink">Read our story</Link>
+              Celtiallo began in 2010 as a construction and waterworks firm. Today the same company plans, builds and sells smart homes, land and mortgage options across Abuja. <Link href="/about" className="link ml-1 text-ink">Read our story</Link>
             </p>
           </div>
         </div>
@@ -49,17 +49,14 @@ export default function HomePage() {
 
       <section className="section grain relative overflow-hidden bg-ink text-plaster" aria-labelledby="estates-title">
         <div className="wrap relative z-10">
-          <h2 id="estates-title" className="h-lg reveal">Five estates. <em>Choose yours.</em></h2>
-          <EstateShowcase />
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 id="estates-title" className="h-lg reveal">{estates.length} locations. <em>Choose yours.</em></h2>
+            <Link href="/estates" className="link">See all estates</Link>
+          </div>
+          <EstateCards as="h3" className="mt-14 lg:mt-20" />
         </div>
       </section>
 
-      <section id="price-flyers" className="section on-light bg-stone" aria-labelledby="flyers-title">
-        <div className="wrap">
-          <h2 id="flyers-title" className="h-lg reveal">Our <em className="text-ember">price flyers</em></h2>
-          <FlyerWall />
-        </div>
-      </section>
 
       <section className="on-light" aria-labelledby="signature-title">
         <div className="bg-ink"><div className="opens relative aspect-[4/5] sm:aspect-[16/9]">
@@ -117,7 +114,7 @@ export default function HomePage() {
           <div>
             <h2 id="record-title" className="h-lg reveal">Trusted with <em className="text-ember">public works</em> first.</h2>
             <ul className="mt-12 border-t border-line lg:mt-20">
-              {clients.map((c, i) => <li key={c} className="reveal border-b border-line py-5 font-serif text-[clamp(1.7rem,3vw,2.75rem)] leading-tight" style={d(i * 0.07)}>{c}</li>)}
+              {clients.map((c, i) => <li key={c} className="reveal border-b border-line py-5 font-serif text-[clamp(1.5rem,2.5vw,2.25rem)] leading-tight font-medium" style={d(i * 0.07)}>{c}</li>)}
             </ul>
             <p className="mt-5 text-soft">Organisations Celtiallo has delivered projects for.</p>
           </div>
@@ -158,7 +155,7 @@ export default function HomePage() {
 
       <section className="section on-light bg-stone">
         <figure className="wrap">
-          <blockquote className="reveal max-w-[24ch] font-serif text-[clamp(2.2rem,5.2vw,5rem)] leading-[1.06] font-medium tracking-[-0.015em] lg:max-w-[26ch]">
+          <blockquote className="reveal max-w-[24ch] font-serif text-[clamp(1.9rem,4vw,3.75rem)] leading-[1.1] font-medium tracking-[-0.025em] lg:max-w-[26ch]">
             <p>&ldquo;I believe developers have moved their focus from their primary concern of the <em className="font-normal text-ember">client</em> to things that shouldn&rsquo;t simply matter.&rdquo;</p>
           </blockquote>
           <figcaption className="reveal mt-12 flex items-center gap-5" style={d(0.15)}>

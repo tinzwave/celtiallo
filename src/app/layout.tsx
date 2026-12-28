@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -8,14 +8,15 @@ import { RevealObserver } from "@/components/reveal-observer";
 import { WhatsAppFloat } from "@/components/whatsapp";
 import { site } from "@/lib/site";
 
-const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"] });
-// latin-ext carries the naira sign.
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin", "latin-ext"] });
+// Headings in a round geometric face, body in Inter, after the client's reference site.
+// Kept in the project (both SIL Open Font Licence) so builds never depend on Google Fonts.
+const outfit = localFont({ src: "../fonts/outfit-latin.woff2", weight: "100 900", variable: "--font-outfit" });
+const inter = localFont({ src: "../fonts/inter-latin.woff2", weight: "100 900", variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Celtiallo | Smart homes and estates in Abuja", template: "%s | Celtiallo" },
-  description: "Celtiallo develops smart homes and estates in Kuje, Kabusa, Apo and Karu. Compare sizes and listed prices, then arrange a visit.",
+  description: "Celtiallo develops smart homes and estates across Abuja, in Asokoro, Maitama, Apo Dutse, Guzape, Gaduwa, Kuje, Yelwa Karu, Wasa and Apo Gude. Land banking and mortgage options.",
   openGraph: {
     siteName: site.name,
     type: "website",
@@ -42,7 +43,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-NG" className={`${cormorant.variable} ${manrope.variable}`} data-scroll-behavior="smooth">
+    <html lang="en-NG" className={`${outfit.variable} ${inter.variable}`} data-scroll-behavior="smooth">
       <body className="font-sans">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-plaster focus:p-4">Skip to content</a>
         <Intro />

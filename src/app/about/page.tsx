@@ -27,7 +27,7 @@ export default function AboutPage() {
     <>
       <PageHero title={<>Builders first, <em>since 2010.</em></>} image="/images/team/group.jpg" alt="The Celtiallo team standing together in a bright room" position="46% 45%" />
       <section className="wrap section on-light grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-24">
-        <p className="reveal font-serif text-[clamp(2rem,4vw,3.75rem)] leading-[1.08] font-medium tracking-[-0.015em]">We saw a wide gap between what developers promised and what they delivered. So we began building homes ourselves.</p>
+        <p className="reveal font-serif text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.12] font-medium tracking-[-0.025em]">We saw a wide gap between what developers promised and what they delivered. So we began building homes ourselves.</p>
         <p className="lead reveal self-end text-soft">Celtiallo was founded to solve construction and waterworks needs. Our clients include the Federal Government of Nigeria, Federal Capital Territory Authority, ECOWAS, Oxfam and ICRC.</p>
       </section>
       <section id="vision" className="grain relative bg-ink text-plaster" aria-label="Vision, mission and promise">
@@ -35,7 +35,7 @@ export default function AboutPage() {
           {beliefs.map(([t, d]) => (
             <div key={t} className="reveal grid gap-4 border-t border-plaster/20 py-12 lg:grid-cols-[1fr_2.4fr] lg:gap-10">
               <dt className="text-lg font-semibold text-orange">{t}</dt>
-              <dd className="font-serif text-[clamp(1.8rem,3.2vw,3rem)] font-medium leading-[1.12]">{d}</dd>
+              <dd className="font-serif text-[clamp(1.6rem,2.6vw,2.4rem)] font-medium leading-[1.12]">{d}</dd>
             </div>
           ))}
         </dl>

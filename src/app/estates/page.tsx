@@ -1,22 +1,20 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { Finder } from "@/components/finder";
+import { EstateCards } from "@/components/estate-cards";
 import { PageHero } from "@/components/page-hero";
-import { PriceNote } from "@/components/price-note";
+import { estates } from "@/lib/estates";
 
 export const metadata: Metadata = {
-  title: "Estates and prices",
-  description: "Compare all 15 Celtiallo homes across Kuje, Kabusa, Apo Gude and Yelwa Karu by area, bedrooms, size and listed price.",
+  title: "Estates",
+  description: `Celtiallo property across Abuja: ${estates.map((e) => e.name).join(", ")}. Land banking in Kuje and Apo Gude, and mortgage homes in Yelwa Karu.`,
   alternates: { canonical: "/estates" },
 };
 
 export default function EstatesPage() {
   return (
     <>
-    <PageHero title={<>The <em>estates</em></>} intro="Every size we currently list, side by side. Filter by what matters to you, then open an estate to enquire." />
+    <PageHero title={<>Our <em>estates</em></>} intro={`${estates.length} locations across Abuja. Open one to see what we offer there, or ask us for prices.`} />
     <div className="wrap on-light pt-10 pb-[clamp(5rem,10vw,9rem)]">
-      <Suspense fallback={<div className="min-h-screen" />}><Finder /></Suspense>
-      <PriceNote className="mt-16" />
+      <EstateCards />
     </div>
     </>
   );

@@ -10,18 +10,23 @@
   --color-line: #d5cfc5;
   --color-orange: #f07a2b;
   --color-ember: #b04600;
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-serif: var(--font-outfit), "Outfit", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter Extended", system-ui, sans-serif;
   --radius-soft: 6px;
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Extra Inter characters, such as the naira sign, loaded only when a page uses them. */
+@font-face { font-family: "Inter Extended"; src: url("../fonts/inter-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 6rem; overflow-x: clip; background: var(--color-ink); }
   body { background: var(--color-plaster); color: var(--color-ink); font-size: 1rem; line-height: 1.7; overflow-x: clip; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1; letter-spacing: -0.015em; text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
   .font-serif, h1, h2, h3 { font-variant-numeric: lining-nums; }
-  h1 em, h2 em { font-weight: 400; }
+  /* Accent words are coloured rather than italic: the heading face has no italic. */
+  :is(h1, h2, h3, blockquote) em { font-style: normal; color: var(--color-orange); }
+  .on-light :is(h2, h3, blockquote) em { color: var(--color-ember); }
   p { text-wrap: pretty; }
   :focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; }
   ::selection { background: var(--color-orange); color: var(--color-ink); }
@@ -31,9 +36,9 @@
 @layer components {
   .wrap { width: 100%; max-width: 94rem; margin-inline: auto; padding-inline: clamp(1.25rem, 3.5vw, 3.5rem); }
   .section { padding-block: clamp(5.5rem, 11vw, 11rem); }
-  .h-xl { font-size: clamp(3.4rem, 9vw, 8.75rem); line-height: 0.92; letter-spacing: -0.025em; }
-  .h-lg { font-size: clamp(2.7rem, 6vw, 5.75rem); line-height: 0.98; letter-spacing: -0.02em; }
-  .h-md { font-size: clamp(2rem, 3.2vw, 3rem); }
+  .h-xl { font-size: clamp(3rem, 7.6vw, 7.25rem); line-height: 0.98; letter-spacing: -0.035em; }
+  .h-lg { font-size: clamp(2.4rem, 5vw, 4.75rem); line-height: 1.02; letter-spacing: -0.03em; }
+  .h-md { font-size: clamp(1.75rem, 2.7vw, 2.5rem); }
   .lead { font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.65; max-width: 36em; }
 
   .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 3.375rem; padding: 0 1.75rem; border-radius: var(--radius-soft); font-weight: 600; font-size: 0.9375rem; white-space: nowrap; cursor: pointer; transition: color .5s var(--ease-lux), border-color .5s var(--ease-lux); }

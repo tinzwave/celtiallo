@@ -1,7 +1,7 @@
-import { estates, fromPrice, naira } from "./estates";
+import { estates } from "./estates";
 import { nav } from "./site";
 
-export type MenuItem = { label: string; note: string; href: string; image: string };
+export type MenuItem = { label: string; note: string; href: string; image?: string };
 export type Panel = { intro: string; all: string; items: MenuItem[] };
 export type Menu = { href: string; label: string; panel?: Panel };
 
@@ -10,9 +10,9 @@ const sig = (n: string) => `/images/signature/${n}.jpg`;
 /** Main links listed here get a dropdown; the rest are plain links. */
 const panels: Record<string, Panel> = {
   "/estates": {
-    intro: "Five estates, with every listed price.",
-    all: "Compare all homes",
-    items: estates.map((e) => ({ label: e.name, note: `From ${naira(fromPrice(e))}`, href: `/estates/${e.slug}`, image: e.homes[0].image! })),
+    intro: `${estates.length} locations across Abuja.`,
+    all: "See all estates",
+    items: estates.map((e) => ({ label: e.name, note: e.offer ?? "Ask for details", href: `/estates/${e.slug}`, image: e.photos[0]?.src })),
   },
   "/services": {
     intro: "One team, from open land to handover.",

@@ -103,7 +103,7 @@ export function Header() {
               return (
                 <li key={m.href} className="border-b border-plaster/15">
                   <div style={{ transitionDelay: drawer ? `${150 + i * 60}ms` : "0ms" }} className={`flex items-center justify-between transition-[opacity,transform] duration-700 ease-lux ${drawer ? "" : "translate-y-6 opacity-0"}`}>
-                    <Link href={m.href} aria-current={current(m.href)} onClick={close} className="grow py-2.5 font-serif text-[2.5rem] leading-tight aria-[current=page]:text-orange">{m.label}</Link>
+                    <Link href={m.href} aria-current={current(m.href)} onClick={close} className="grow py-2.5 font-serif text-[2.1rem] font-medium leading-tight aria-[current=page]:text-orange">{m.label}</Link>
                     {m.panel && <button type="button" aria-label={`${m.label} links`} aria-expanded={open} aria-controls={`sub-${m.href.slice(1)}`} onClick={() => setSection(open ? "" : m.href)} className="grid size-12 place-items-center">
                       <svg width="14" height="9" viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true" className={`transition-transform duration-500 ease-lux ${open ? "rotate-180" : ""}`}><path d="m1 1 5 5 5-5" /></svg>
                     </button>}
@@ -133,21 +133,22 @@ function Panel({ href, panel, open, warm, onGo, onStay }: { href: string; panel:
     <div id={`panel-${href.slice(1)}`} inert={!open} onPointerMove={onStay} className={`absolute inset-x-0 top-full max-h-[calc(100svh-6rem)] overflow-y-auto border-t border-plaster/15 bg-ink transition-[clip-path,visibility] ease-lux ${open ? "visible z-10 duration-700 [clip-path:inset(0)]" : "invisible duration-300 [clip-path:inset(0_0_100%_0)]"}`}>
       <div className="wrap grid grid-cols-[1fr_1.7fr_1.35fr] gap-10 py-12 xl:gap-16 xl:py-14">
         <div className="flex flex-col items-start justify-between gap-8">
-          <p className="font-serif text-[2.1rem] leading-[1.05] font-medium xl:text-[2.75rem]">{panel.intro}</p>
+          <p className="font-serif text-[1.9rem] leading-[1.1] font-medium xl:text-[2.3rem]">{panel.intro}</p>
           <Link href={href} onClick={onGo} className="link">{panel.all}</Link>
         </div>
         <ul className="-my-3">
           {panel.items.map((x, i) => (
             <li key={x.href + x.label} onPointerEnter={() => setShown(i)} onFocus={() => setShown(i)} style={{ transitionDelay: open ? `${90 + i * 45}ms` : "0ms" }} className={`border-b border-plaster/15 transition-[opacity,transform] duration-700 ease-lux last:border-0 ${open ? "" : "translate-y-4 opacity-0"}`}>
-              <MenuLink href={x.href} onGo={onGo} className="group/i flex items-baseline justify-between gap-6 py-3.5 transition-colors duration-300 hover:text-orange">
-                <span className="font-serif text-[1.6rem] leading-[1.15] transition-transform duration-500 ease-lux group-hover/i:translate-x-2 xl:text-[1.8rem]">{x.label}</span>
+              <MenuLink href={x.href} onGo={onGo} className={`group/i flex items-baseline justify-between gap-6 ${panel.items.length > 6 ? "py-2" : "py-3.5"} transition-colors duration-300 hover:text-orange`}>
+                <span className="font-serif text-[1.35rem] leading-[1.2] font-medium transition-transform duration-500 ease-lux group-hover/i:translate-x-2 xl:text-[1.5rem]">{x.label}</span>
                 <span className="max-w-[16rem] shrink-0 text-right text-sm text-plaster/70">{x.note}</span>
               </MenuLink>
             </li>
           ))}
         </ul>
-        <div className="relative min-h-72 overflow-hidden rounded-soft bg-ink-2">
-          {warm && panel.items.map((x, i) => (
+        <div className="relative grid min-h-72 place-items-center overflow-hidden rounded-soft bg-ink-2">
+          <span className="grid grid-cols-2 gap-1.5" aria-hidden="true">{[0, 1, 2, 3].map((n) => <i key={n} className="size-6 bg-orange" />)}</span>
+          {warm && panel.items.map((x, i) => x.image && (
             <Image key={x.href + x.label} src={x.image} alt="" fill sizes="(max-width: 1280px) 42vw, 34vw" loading="eager" className={`object-cover transition-[opacity,transform] duration-700 ease-lux ${i === shown ? "scale-100 opacity-100" : "scale-105 opacity-0"}`} />
           ))}
         </div>
