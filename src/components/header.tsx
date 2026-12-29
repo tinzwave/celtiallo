@@ -128,7 +128,7 @@ export function Header() {
 }
 
 function Panel({ href, panel, open, warm, onGo, onStay }: { href: string; panel: PanelData; open: boolean; warm: boolean; onGo: () => void; onStay: (e: PointerEvent) => void }) {
-  const [shown, setShown] = useState(0);
+  const [shown, setShown] = useState(() => Math.max(0, panel.items.findIndex((x) => x.image)));
   return (
     <div id={`panel-${href.slice(1)}`} inert={!open} onPointerMove={onStay} className={`absolute inset-x-0 top-full max-h-[calc(100svh-6rem)] overflow-y-auto border-t border-plaster/15 bg-ink transition-[clip-path,visibility] ease-lux ${open ? "visible z-10 duration-700 [clip-path:inset(0)]" : "invisible duration-300 [clip-path:inset(0_0_100%_0)]"}`}>
       <div className="wrap grid grid-cols-[1fr_1.7fr_1.35fr] gap-10 py-12 xl:gap-16 xl:py-14">

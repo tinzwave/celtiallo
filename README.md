@@ -10,7 +10,7 @@ Next.js site for Celtiallo Nigeria Limited, replacing the WordPress site at celt
 
 | What | File |
 | --- | --- |
-| Estates, sizes, prices, price list date | `src/lib/estates.ts` |
+| Estates (locations, offers, photos) | `src/lib/estates.ts` |
 | Phone, email, address, social links | `src/lib/site.ts` |
 | Team | `src/lib/team.ts` |
 | Colours and type | `src/app/globals.css` |

@@ -40,8 +40,12 @@ export const estates: Estate[] = [
   {
     slug: "guzape",
     name: "Guzape",
-    summary: "Celtiallo property in Guzape. Ask us what is available and we will send you the details.",
-    photos: [],
+    summary: "Terrace homes at Celtiallo Estate Guzape. Ask us what is available and we will send you the details.",
+    photos: [
+      { src: e("guzape-street"), alt: "A row of grey and white terrace homes with cars parked in front, from our Guzape estate designs" },
+      { src: e("guzape-row"), alt: "Terrace homes along the estate road, from our Guzape estate designs" },
+      { src: e("guzape-terrace"), alt: "White terrace homes with red front doors, from our Guzape estate designs" },
+    ],
   },
   {
     slug: "gaduwa",
