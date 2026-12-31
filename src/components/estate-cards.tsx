@@ -39,7 +39,7 @@ function EstateCard({ estate: x, as: H }: { estate: Estate; as: "h2" | "h3" }) {
           <H className="font-serif text-[clamp(2rem,2.6vw,2.6rem)] leading-none">{x.name}</H>
           <p className="mt-3 flex items-center gap-2 font-medium text-plaster/85">
             <Pin />
-            {x.offer ?? "Abuja"}{!cover && <span className="text-plaster/60">· Photos coming soon</span>}
+            {x.offer ?? "Abuja"}
           </p>
         </div>
         <span className="flex shrink-0 items-center gap-2 pb-1 font-semibold">

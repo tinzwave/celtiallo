@@ -7,10 +7,14 @@ export type Estate = {
   offer?: "Land banking" | "Mortgage";
   summary: string;
   photos: Photo[];
+  /** True when the photos show Celtiallo homes elsewhere, until the client sends pictures of this area. */
+  examples?: true;
 };
 
 const e = (n: string) => `/images/estates/${n}.jpg`;
 const sig = (n: string) => `/images/signature/${n}.jpg`;
+/** A Presidential View photo used as an example of Celtiallo's work. */
+const ex = (n: string, what: string): Photo => ({ src: sig(n), alt: `${what}, at Celtiallo's Presidential View estate in Maitama` });
 
 /** Celtiallo's locations, in the order the client listed them (December 2026). */
 export const estates: Estate[] = [
@@ -18,7 +22,12 @@ export const estates: Estate[] = [
     slug: "asokoro",
     name: "Asokoro",
     summary: "Celtiallo property in Asokoro. Ask us what is available and we will send you the details.",
-    photos: [],
+    examples: true,
+    photos: [
+      ex("gatehouse", "The gatehouse of a Celtiallo estate"),
+      ex("facade", "The planted white facade of a Celtiallo terrace"),
+      ex("lawn", "The lawn in front of Celtiallo terrace homes"),
+    ],
   },
   {
     slug: "maitama",
@@ -35,7 +44,12 @@ export const estates: Estate[] = [
     slug: "apo-dutse",
     name: "Apo Dutse",
     summary: "Celtiallo property in Apo Dutse. Ask us what is available and we will send you the details.",
-    photos: [],
+    examples: true,
+    photos: [
+      ex("corner", "The corner of a Celtiallo terrace block"),
+      ex("street", "Celtiallo terrace homes seen from the street"),
+      ex("terrace-day", "Celtiallo terrace homes by day"),
+    ],
   },
   {
     slug: "guzape",
@@ -51,7 +65,12 @@ export const estates: Estate[] = [
     slug: "gaduwa",
     name: "Gaduwa",
     summary: "Celtiallo Estate Gaduwa. Ask us what is available and we will send you the details.",
-    photos: [],
+    examples: true,
+    photos: [
+      ex("corner-dusk", "A Celtiallo terrace block at dusk"),
+      ex("lawn-dusk", "The lawn in front of Celtiallo terrace homes at dusk"),
+      ex("terrace-dusk", "Celtiallo terrace homes lit at dusk"),
+    ],
   },
   {
     slug: "kuje",
@@ -79,7 +98,12 @@ export const estates: Estate[] = [
     slug: "wasa",
     name: "Wasa",
     summary: "Celtiallo property in Wasa. Ask us what is available and we will send you the details.",
-    photos: [],
+    examples: true,
+    photos: [
+      ex("aerial", "An aerial view of Celtiallo terrace homes"),
+      ex("planters", "Planted recesses on a Celtiallo facade"),
+      ex("street-dusk", "Celtiallo terrace homes seen from the street at dusk"),
+    ],
   },
   {
     slug: "apo-gude",

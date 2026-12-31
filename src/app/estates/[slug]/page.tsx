@@ -40,13 +40,15 @@ export default async function EstatePage({ params }: Props) {
         <a href={ask} target="_blank" rel="noopener" className="btn btn-primary">Ask for details and prices</a>
         <Link href={`/contact?area=${e.slug}#enquiry`} className="btn btn-line">Send an enquiry</Link>
       </div>
+      {e.examples && <p className="mt-6 text-sm text-plaster/70">Pictured: a Celtiallo home elsewhere in Abuja.</p>}
     </PageHero>
     <div className="wrap on-light pt-10 pb-[clamp(5rem,10vw,9rem)]">
       <Link href="/estates" className="link">All estates</Link>
 
       {more.length > 0 && (
         <section className="mt-14" aria-labelledby="photos-title">
-          <h2 id="photos-title" className="h-md">{e.name} in pictures</h2>
+          <h2 id="photos-title" className="h-md">{e.examples ? "Celtiallo homes" : `${e.name} in pictures`}</h2>
+          {e.examples && <p className="mt-3 text-soft">These pictures show Celtiallo homes elsewhere in Abuja. Ask us and we will send you photos of {e.name}.</p>}
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:gap-7">
             {more.map((p, n) => (
               <li key={p.src} className={more.length % 2 && n === 0 ? "sm:col-span-2" : ""}>
